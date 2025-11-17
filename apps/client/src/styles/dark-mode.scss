@@ -1,0 +1,590 @@
+// styles/dark-mode.scss
+html.dark {
+  /* Element Plus 暗黑模式变量 */
+  --el-bg-color: #141414;
+  --el-bg-color-page: #0a0a0a;
+  --el-text-color-primary: rgba(255, 255, 255, 0.85);
+  --el-text-color-regular: rgba(255, 255, 255, 0.65);
+  --el-text-color-secondary: rgba(255, 255, 255, 0.45);
+  --el-text-color-placeholder: rgba(255, 255, 255, 0.25);
+  --el-border-color: #4c4d4f;
+  --el-border-color-light: #414243;
+  --el-border-color-lighter: #363637;
+  --el-border-color-extra-light: #2b2b2c;
+  --el-fill-color: rgba(255, 255, 255, 0.18);
+  --el-fill-color-light: rgba(255, 255, 255, 0.12);
+  --el-fill-color-lighter: rgba(255, 255, 255, 0.08);
+  --el-fill-color-extra-light: rgba(255, 255, 255, 0.04);
+  --el-fill-color-dark: rgba(255, 255, 255, 0.24);
+  --el-fill-color-darker: rgba(255, 255, 255, 0.32);
+  --el-fill-color-blank: transparent;
+  --el-mask-color: rgba(0, 0, 0, 0.8);
+  --el-mask-color-extra-light: rgba(0, 0, 0, 0.3);
+  
+  /* 自定义组件样式 */
+  .custom-component {
+    background: var(--el-bg-color);
+    border: 1px solid var(--el-border-color-light);
+  }
+  
+  /* 布局相关 */
+  .layout-shell {
+    background-color: #0a0a0a !important;
+  }
+  
+  .sidebar {
+    background-color: #1d1e1f !important;
+    border-right-color: #2b2b2c !important;
+  }
+  
+  .main-area {
+    background-color: #0a0a0a !important;
+  }
+  
+  .header {
+    background: #1d1e1f !important;
+    border-bottom-color: #2b2b2c !important;
+  }
+  
+  .brand-title {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+  
+  .header-left .breadcrumb {
+    color: rgba(255, 255, 255, 0.65) !important;
+  }
+  
+  .header-icon {
+    color: rgba(255, 255, 255, 0.65) !important;
+    
+    &:hover {
+      background-color: rgba(64, 158, 255, 0.05) !important;
+      color: var(--el-color-primary) !important;
+    }
+  }
+  
+  .username {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+  
+  .user-info:hover {
+    background-color: rgba(64, 158, 255, 0.05) !important;
+  }
+  
+  /* 菜单样式 */
+  .el-menu {
+    background-color: #1d1e1f !important;
+    border-right-color: #2b2b2c !important;
+  }
+  
+  .el-menu-item {
+    color: rgba(255, 255, 255, 0.65) !important;
+    
+    &:hover:not(.is-disabled) {
+      background-color: rgba(64, 158, 255, 0.05) !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+    
+    &.is-active {
+      color: var(--el-color-primary) !important;
+      background-color: rgba(64, 158, 255, 0.08) !important;
+    }
+  }
+  
+  /* 菜单项 hover - 更具体的选择器 */
+  .el-menu .el-menu-item:hover:not(.is-disabled),
+  .el-menu .el-menu-item:focus:not(.is-disabled) {
+    background-color: rgba(64, 158, 255, 0.05) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+  
+  /* 卡片样式 */
+  .el-card {
+    background-color: #1d1e1f !important;
+    border-color: #2b2b2c !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+  
+  /* 表格样式 */
+  .el-table {
+    background-color: #1d1e1f !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    
+    th.el-table__cell {
+      background-color: #252627 !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+      border-bottom-color: #2b2b2c !important;
+    }
+    
+    td.el-table__cell {
+      border-bottom-color: #2b2b2c !important;
+    }
+    
+    tr {
+      background-color: #1d1e1f !important;
+      
+      &:hover {
+        background-color: rgba(64, 158, 255, 0.05) !important;
+      }
+    }
+    
+    /* 表格行 hover - 更具体的选择器 */
+    .el-table__row:hover {
+      background-color: rgba(64, 158, 255, 0.05) !important;
+    }
+  }
+  
+  /* 按钮样式 - 使用更具体的选择器确保覆盖 Element Plus 默认样式 */
+  .el-button.el-button--primary:not(:disabled):not(.is-disabled):hover,
+  .el-button.el-button--primary:not(:disabled):not(.is-disabled):focus,
+  .el-button.el-button--primary:not(:disabled):not(.is-disabled):active {
+    background-color: rgba(183, 219, 254, 0.85) !important;
+    border-color: rgba(149, 200, 250, 0.85) !important;
+    color: #ffffff !important;
+  }
+  
+  .el-button {
+    // 蓝色主按钮 - 确保文字是白色
+    &.el-button--primary {
+      color: #ffffff !important;
+      background-color: var(--el-color-primary) !important;
+      border-color: var(--el-color-primary) !important;
+      
+      &:hover:not(:disabled):not(.is-disabled) {
+        background-color: rgba(183, 219, 254, 0.85) !important;
+        border-color: rgba(149, 200, 250, 0.85) !important;
+        color: #ffffff !important;
+      }
+      
+      &:active:not(:disabled):not(.is-disabled) {
+        background-color: rgba(183, 219, 254, 0.85) !important;
+        border-color: rgba(149, 200, 250, 0.85) !important;
+      }
+      
+      // plain 类型按钮 - 在暗黑模式下文字改为白色，背景改为半透明蓝色
+      &.is-plain {
+        color: #ffffff !important;
+        background-color: rgba(64, 158, 255, 0.2) !important;
+        border-color: var(--el-color-primary) !important;
+        
+        &:hover:not(:disabled):not(.is-disabled) {
+          background-color: rgba(64, 158, 255, 0.3) !important;
+        }
+      }
+      
+      &.is-link {
+        color: var(--el-color-primary) !important;
+        background-color: transparent !important;
+        border: none !important;
+        
+        &:hover:not(:disabled):not(.is-disabled) {
+          background-color: rgba(64, 158, 255, 0.05) !important;
+        }
+      }
+    }
+    
+    // 其他类型按钮
+    &:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info) {
+      background-color: #2b2b2c !important;
+      border-color: #414243 !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+      
+      &:hover:not(:disabled):not(.is-disabled) {
+        background-color: rgba(64, 158, 255, 0.05) !important;
+        border-color: rgba(64, 158, 255, 0.2) !important;
+        color: rgba(255, 255, 255, 0.95) !important;
+      }
+    }
+  }
+  
+  /* 输入框样式 */
+  .el-input__wrapper {
+    background-color: #1d1e1f !important;
+    border-color: #414243 !important;
+    
+    &:hover {
+      border-color: #4c4d4f !important;
+    }
+    
+    &.is-focus {
+      border-color: var(--el-color-primary) !important;
+    }
+  }
+  
+  .el-input__inner {
+    background-color: transparent !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.35) !important;
+    }
+  }
+  
+  /* 文本区域样式 */
+  .el-textarea__inner {
+    background-color: #1d1e1f !important;
+    border-color: #414243 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.35) !important;
+    }
+    
+    &:hover {
+      border-color: #4c4d4f !important;
+    }
+    
+    &:focus {
+      border-color: var(--el-color-primary) !important;
+    }
+  }
+  
+  /* 日期选择器样式 */
+  .el-date-editor {
+    .el-input__wrapper {
+      background-color: #1d1e1f !important;
+    }
+  }
+  
+  /* 选择器样式 */
+  .el-select {
+    .el-input__wrapper {
+      background-color: #1d1e1f !important;
+    }
+  }
+  
+  .el-select-dropdown {
+    background-color: #1d1e1f !important;
+    border-color: #2b2b2c !important;
+  }
+  
+  .el-select-dropdown__item {
+    color: rgba(255, 255, 255, 0.85) !important;
+    
+    &:hover:not(.is-disabled) {
+      background-color: rgba(64, 158, 255, 0.05) !important;
+    }
+    
+    &.selected {
+      color: var(--el-color-primary) !important;
+      background-color: rgba(64, 158, 255, 0.08) !important;
+    }
+  }
+  
+  /* 下拉菜单项 hover - 更具体的选择器 */
+  .el-select-dropdown .el-select-dropdown__item:hover:not(.is-disabled) {
+    background-color: rgba(64, 158, 255, 0.05) !important;
+  }
+  
+  /* 复选框样式 */
+  .el-checkbox {
+    .el-checkbox__label {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+    
+    &:hover {
+      .el-checkbox__label {
+        color: rgba(255, 255, 255, 0.95) !important;
+      }
+    }
+  }
+  
+  /* 单选框样式 */
+  .el-radio {
+    .el-radio__label {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+    
+    &:hover {
+      .el-radio__label {
+        color: rgba(255, 255, 255, 0.95) !important;
+      }
+    }
+  }
+  
+  /* 链接样式 */
+  .el-link {
+    color: var(--el-color-primary) !important;
+    
+    &:hover {
+      background-color: rgba(64, 158, 255, 0.05) !important;
+      color: rgba(187, 221, 255, 0.9) !important;
+    }
+  }
+  
+  /* 表单标签样式 */
+  .el-form-item__label {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+  
+  /* 表单背景 */
+  .el-form {
+    background-color: transparent !important;
+  }
+  
+  .filter-form {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+  }
+  
+  /* 下拉菜单样式 */
+  .el-dropdown-menu {
+    background-color: #1d1e1f !important;
+    border-color: #2b2b2c !important;
+  }
+  
+  .el-dropdown-menu__item {
+    color: rgba(255, 255, 255, 0.85) !important;
+    
+    &:hover:not(.is-disabled) {
+      background-color: rgba(64, 158, 255, 0.05) !important;
+      color: rgba(255, 255, 255, 0.95) !important;
+    }
+  }
+  
+  /* 下拉菜单项 hover - 更具体的选择器 */
+  .el-dropdown-menu .el-dropdown-menu__item:hover:not(.is-disabled) {
+    background-color: rgba(64, 158, 255, 0.05) !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+  }
+  
+  /* 时间线样式 */
+  .el-timeline-item__timestamp {
+    color: rgba(255, 255, 255, 0.45) !important;
+  }
+  
+  /* 标签样式 - 彻底修复蓝色标签文字颜色问题 */
+  .el-tag {
+    // 默认样式
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    
+    // 蓝色标签（审批中状态、权限标签等）- 强制文字是白色
+    &.el-tag--primary {
+      background-color: var(--el-color-primary) !important;
+      border-color: var(--el-color-primary) !important;
+      color: #ffffff !important;
+      
+      // 确保所有子元素文字也是白色
+      * {
+        color: #ffffff !important;
+      }
+    }
+    
+    // 成功标签
+    &.el-tag--success {
+      color: #ffffff !important;
+    }
+    
+    // 警告标签
+    &.el-tag--warning {
+      color: #ffffff !important;
+    }
+    
+    // 危险标签
+    &.el-tag--danger {
+      color: #ffffff !important;
+    }
+    
+    // 信息标签
+    &.el-tag--info {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+  }
+  
+  /* 强制所有蓝色背景的标签文字都是白色 - 使用最高优先级 */
+  // 通过内联样式检测
+  .el-tag[style*="409EFF"],
+  .el-tag[style*="409eff"],
+  .el-tag[style*="64, 158, 255"],
+  .el-tag[style*="background"][style*="409EFF"],
+  .el-tag[style*="background"][style*="409eff"],
+  .el-tag[style*="background"][style*="64, 158, 255"],
+  .el-tag[style*="background-color"][style*="409EFF"],
+  .el-tag[style*="background-color"][style*="409eff"],
+  .el-tag[style*="background-color"][style*="64, 158, 255"] {
+    color: #ffffff !important;
+  }
+  
+  /* 通过计算样式检测 - 使用 JavaScript 动态添加类名 */
+  .el-tag.tag-bg-blue {
+    color: #ffffff !important;
+  }
+  
+  /* 强制所有可能显示为蓝色的标签文字为白色 - 最彻底的方案 */
+  // 如果标签的背景色计算后是蓝色（通过任何方式），文字必须是白色
+  // 这个规则会通过 JavaScript 动态添加类名来触发
+  .el-tag.tag-force-white-text {
+    color: #ffffff !important;
+  }
+  
+  
+  /* 空状态样式 */
+  .el-empty__description {
+    color: rgba(255, 255, 255, 0.45) !important;
+  }
+  
+  /* 标签页样式 */
+  .el-tabs {
+    .el-tabs__item {
+      color: rgba(255, 255, 255, 0.65) !important;
+      
+      &:hover {
+        color: var(--el-color-primary) !important;
+        background-color: rgba(64, 158, 255, 0.05) !important;
+      }
+      
+      &.is-active {
+        color: var(--el-color-primary) !important;
+      }
+    }
+    
+    .el-tabs__active-bar {
+      background-color: var(--el-color-primary) !important;
+    }
+    
+    .el-tabs__nav-wrap::after {
+      background-color: #2b2b2c !important;
+    }
+  }
+  
+  /* 分页样式 */
+  .el-pagination {
+    .el-pagination__total,
+    .el-pagination__jump {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+    
+    .btn-prev,
+    .btn-next,
+    .number {
+      background-color: #1d1e1f !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+      border-color: #414243 !important;
+      
+      &:hover {
+        background-color: rgba(64, 158, 255, 0.05) !important;
+        color: var(--el-color-primary) !important;
+      }
+      
+      &.active {
+        background-color: var(--el-color-primary) !important;
+        border-color: var(--el-color-primary) !important;
+        color: #ffffff !important;
+      }
+    }
+  }
+  
+  /* 卡片标题样式 */
+  .card-header .title {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+  
+  /* 表格链接按钮 */
+  .el-button.is-link {
+    padding: 0 !important;
+    height: auto !important;
+  }
+  
+  /* 个人中心页面样式 */
+  .profile-sidebar {
+    background: #1d1e1f !important;
+    border-right-color: #2b2b2c !important;
+  }
+  
+  .profile-content {
+    background: #1d1e1f !important;
+  }
+  
+  /* 主内容区域 */
+  .content {
+    background-color: #0a0a0a !important;
+  }
+  
+  /* 确保所有卡片背景都是深色 */
+  .page-card,
+  .profile-card,
+  .welcome,
+  .wizard-card,
+  .summary-card,
+  .info-card,
+  .flow-card,
+  .attachment-card,
+  .timeline-card {
+    background-color: #1d1e1f !important;
+  }
+  
+  /* 确保标签文字颜色优先级足够高 */
+  .el-tag.el-tag--primary {
+    background-color: var(--el-color-primary) !important;
+    border-color: var(--el-color-primary) !important;
+    color: #ffffff !important;
+  }
+  
+  /* 工具栏背景 */
+  .toolbar {
+    background: #1d1e1f !important;
+    border-bottom-color: #2b2b2c !important;
+  }
+  
+  /* 属性面板背景 */
+  .property-panel {
+    background: #1d1e1f !important;
+  }
+  
+  /* 侧边栏背景 */
+  .el-aside {
+    background-color: #1d1e1f !important;
+  }
+  
+  /* 确保所有页面容器都是深色 */
+  .task-approval-page,
+  .user-management,
+  .home {
+    background-color: #0a0a0a !important;
+  }
+  
+  /* 通用 hover 效果 - 所有可交互元素都使用非常浅的蓝色 */
+  .el-card:hover {
+    border-color: rgba(64, 158, 255, 0.2) !important;
+  }
+  
+  /* 表格单元格 hover */
+  .el-table__cell:hover {
+    background-color: rgba(64, 158, 255, 0.03) !important;
+  }
+  
+  /* 输入框聚焦时的浅蓝色边框 */
+  .el-input__wrapper.is-focus {
+    border-color: var(--el-color-primary) !important;
+    box-shadow: 0 0 0 1px rgba(64, 158, 255, 0.2) inset !important;
+  }
+  
+  /* 所有可点击元素的 hover 统一使用非常浅的蓝色 */
+  a:hover,
+  .el-link:hover,
+  [role="button"]:hover {
+    background-color: rgba(64, 158, 255, 0.05) !important;
+  }
+  
+  /* 确保按钮 hover 效果生效 - 使用最高优先级选择器 */
+  html.dark .el-button.el-button--primary:hover,
+  html.dark .el-button.el-button--primary:focus,
+  html.dark .el-button.el-button--primary:active {
+    background-color: rgba(183, 219, 254, 0.85) !important;
+    border-color: rgba(149, 200, 250, 0.85) !important;
+    color: #ffffff !important;
+  }
+  
+  /* 确保菜单项 hover 效果生效 */
+  html.dark .el-menu .el-menu-item:hover,
+  html.dark .el-menu .el-menu-item:focus {
+    background-color: rgba(64, 158, 255, 0.05) !important;
+  }
+  
+  /* 确保表格行 hover 效果生效 */
+  html.dark .el-table .el-table__row:hover,
+  html.dark .el-table tr:hover {
+    background-color: rgba(64, 158, 255, 0.05) !important;
+  }
+}
