@@ -40,10 +40,7 @@ jobs:
       # - name: Install dependencies
       #   run: pnpm install # 无需 cd 子目录，根目录执行即可
       - name: Install dependencies
-        run: |
-          pnpm install --frozen-lockfile
-          cd apps/client
-          pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       # 4. 打包子项目（用 pnpm --filter 指定子项目）
       - name: Build
