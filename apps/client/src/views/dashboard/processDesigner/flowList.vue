@@ -4,7 +4,7 @@ import { ref, onMounted, nextTick, onBeforeUnmount } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useLogicFlow } from './composables/useLogicFlow'
 import NodePalette from './components/NodePalette.vue'
-import Toolbar from './components/Toolbar.vue'
+import Toolbar from './components/ToolBar.vue'
 import PropertyPanel from './components/PropertyPanel.vue'
 import { processTemplateTable } from '../../../database/index'
 
@@ -15,8 +15,8 @@ const route = useRoute()
 const flowContainerRef = ref<HTMLElement | null>(null)
 
 // 从 composable 中获取
-const { 
-  lf, 
+const {
+  lf,
   initLogicFlow,
   dispose,
   renderFromTemplate,
@@ -44,7 +44,7 @@ const confirmSave = () => {
     description: form.value.description,
   })
   saveDialogVisible.value = false
-  router.push('/flowlist').catch(() => {})
+  router.push('/flowlist').catch(() => { })
 }
 
 onMounted(async () => {
@@ -90,13 +90,8 @@ onBeforeUnmount(() => {
       <div id="flow-canvas" ref="flowContainerRef"></div>
     </div>
 
-    <PropertyPanel
-      :visible="showProperty"
-      :currentNode="currentNode"
-      :roleOptions="roleOptions"
-      :onClose="handleClosePanel"
-      :onChange="updateCurrentNode"
-    />
+    <PropertyPanel :visible="showProperty" :currentNode="currentNode" :roleOptions="roleOptions"
+      :onClose="handleClosePanel" :onChange="updateCurrentNode" />
   </div>
 
   <!-- 保存模板弹窗 -->
@@ -125,14 +120,16 @@ onBeforeUnmount(() => {
   flex-direction: column;
   height: 100vh;
 }
+
 .designer-container {
-  display: flex; 
+  display: flex;
   width: 100%;
   flex: 1;
   min-height: 0;
 }
+
 #flow-canvas {
-  flex: 1; 
+  flex: 1;
   height: 100%;
 }
 </style>
