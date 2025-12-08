@@ -35,7 +35,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22" # 和你本地 Node v22.19.0 统一
-          cache: false
 
       # 3. 根目录安装所有依赖（pnpm 会识别 workspace，仅装需要的）
       - name: Install dependencies
