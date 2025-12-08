@@ -36,9 +36,13 @@ jobs:
         with:
           node-version: "22" # 和你本地 Node v22.19.0 统一
 
-      # 3. 根目录安装所有依赖（pnpm 会识别 workspace，仅装需要的）
+      # # 3. 根目录安装所有依赖（pnpm 会识别 workspace，仅装需要的）
+      # - name: Install dependencies
+      #   run: pnpm install # 无需 cd 子目录，根目录执行即可
       - name: Install dependencies
-        run: pnpm install # 无需 cd 子目录，根目录执行即可
+        run: pnpm install --frozen-lockfile
+          cd apps/client
+          pnpm install --frozen-lockfile
 
       # 4. 打包子项目（用 pnpm --filter 指定子项目）
       - name: Build
