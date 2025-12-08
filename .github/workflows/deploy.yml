@@ -3,8 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main  # 当 main 分支有推送时触发
-  workflow_dispatch:  # 允许手动触发
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,31 +21,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
         with:
-          node-version: '18'
-          cache: 'npm'
-          cache-dependency-path: apps/client/package-lock.json
+          fetch-depth: 0
 
+      # 1. 先装 pnpm
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: 8
 
-      - name: Install dependencies
-        run: |
-          cd apps/client
-          pnpm install
+      # 2. 配置 Node.js，指向根目录的 pnpm-lock.yaml
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22" # 和你本地 Node v22.19.0 统一
+          cache: false
 
+      # 3. 根目录安装所有依赖（pnpm 会识别 workspace，仅装需要的）
+      - name: Install dependencies
+        run: pnpm install # 无需 cd 子目录，根目录执行即可
+
+      # 4. 打包子项目（用 pnpm --filter 指定子项目）
       - name: Build
-        run: |
-          cd apps/client
-          export GITHUB_PAGES=true
-          pnpm build
+        run: pnpm --filter=./apps/client run build # 精准打包 client 子项目
         env:
           GITHUB_PAGES: true
+          VITE_BASE_URL: /frontend-project/ # 替换为你的 GitHub 仓库名！
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -53,7 +54,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/client/dist
+          path: apps/client/dist # 确认子项目打包输出目录正确
 
   deploy:
     environment:
@@ -65,7 +66,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-
-
-
