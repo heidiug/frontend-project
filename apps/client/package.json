@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
     "@logicflow/core": "^2.1.3",
     "@logicflow/extension": "^2.1.5",
     "axios": "^1.13.2",
